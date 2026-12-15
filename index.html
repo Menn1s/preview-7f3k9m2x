@@ -135,6 +135,108 @@
     body.dark .compare-pill-btn.active { background: rgba(99, 102, 241, 0.28); border-color: #818cf8; color: #c7d2fe; }
     .compare-pill-btn svg { width: 14px; height: 14px; }
 
+    /* Export dropdown */
+    .export-wrap {
+      position: relative;
+      display: inline-flex;
+    }
+    .export-menu {
+      display: none;
+      position: absolute;
+      bottom: calc(100% + 10px);
+      left: 0;
+      min-width: 285px;
+      padding: 6px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14);
+      z-index: 30;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .export-menu.open { display: flex; }
+    body.dark .export-menu {
+      background: rgba(24, 26, 31, 0.96);
+      border-color: rgba(255, 255, 255, 0.12);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      color: #f4f4f5;
+    }
+    .export-menu-head {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #71717a;
+      padding: 6px 10px 5px;
+    }
+    body.dark .export-menu-head { color: #a1a1aa; }
+    .export-item {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+      width: 100%;
+      border: none;
+      border-radius: 9px;
+      padding: 8px 10px;
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      text-align: left;
+      cursor: pointer;
+      transition: background 120ms ease;
+    }
+    .export-item:hover { background: rgba(79, 70, 229, 0.08); }
+    body.dark .export-item:hover { background: rgba(129, 140, 248, 0.16); }
+    .export-item-title {
+      font-size: 13px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .export-item-sub {
+      font-size: 11.5px;
+      color: #71717a;
+    }
+    body.dark .export-item-sub { color: #a1a1aa; }
+    .export-item-pack {
+      background: rgba(79, 70, 229, 0.06);
+    }
+    .export-item-pack .export-item-title { color: #3730a3; }
+    body.dark .export-item-pack { background: rgba(99, 102, 241, 0.15); }
+    body.dark .export-item-pack .export-item-title { color: #c7d2fe; }
+    .export-sep {
+      height: 1px;
+      background: rgba(0, 0, 0, 0.08);
+      margin: 4px 6px;
+    }
+    body.dark .export-sep { background: rgba(255, 255, 255, 0.1); }
+    .export-toast {
+      position: fixed;
+      bottom: 72px;
+      left: 50%;
+      transform: translateX(-50%) translateY(10px);
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(24, 24, 27, 0.92);
+      color: #fafafa;
+      font-size: 12.5px;
+      font-weight: 600;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 180ms ease, transform 180ms ease;
+      z-index: 40;
+    }
+    .export-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
     /* Side-by-side compare overlay */
     #compare-divider {
       display: none;
@@ -358,7 +460,8 @@
       border-radius: 4px;
     }
     @media (max-width: 640px) {
-      .badge { top: 14px; bottom: auto; left: 14px; }
+      .badge { top: 14px; bottom: auto; left: 14px; max-width: calc(100vw - 28px); flex-wrap: wrap; }
+      .export-menu { top: calc(100% + 8px); bottom: auto; max-width: calc(100vw - 32px); }
     }
   </style>
   <script type="importmap">
@@ -387,6 +490,43 @@
       </svg>
       Compare
     </button>
+    <div class="export-wrap">
+      <button id="btn-export" class="compare-pill-btn" title="Export 3D CAD files (OBJ, STL, GLB, Jeweler ZIP)" aria-haspopup="menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+          <polyline points="7 10 12 15 17 10" />
+          <line x1="12" y1="15" x2="12" y2="3" />
+        </svg>
+        Export
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="width:11px;height:11px;opacity:0.7;">
+          <polyline points="6 9 12 15 18 9" />
+        </svg>
+      </button>
+      <div id="export-menu" class="export-menu" role="menu" aria-label="Export 3D Model">
+        <div class="export-menu-head" id="export-menu-head">Export Current Model (Size 3.5 · mm)</div>
+        <button class="export-item" data-export="obj" role="menuitem">
+          <span class="export-item-title">.OBJ — Rhino / MatrixGold / ZBrush</span>
+          <span class="export-item-sub">1:1 true mm · Z-up · separate named parts</span>
+        </button>
+        <button class="export-item" data-export="obj-shank" role="menuitem">
+          <span class="export-item-title">.OBJ — Split Shank Only</span>
+          <span class="export-item-sub">1:1 true mm · standalone shank guide</span>
+        </button>
+        <button class="export-item" data-export="stl" role="menuitem">
+          <span class="export-item-title">.STL — Universal CAD / 3D Print</span>
+          <span class="export-item-sub">1:1 true mm · binary STL · Z-up</span>
+        </button>
+        <button class="export-item" data-export="glb" role="menuitem">
+          <span class="export-item-title">.GLB — 3D Web / Blender / Rhino 8+</span>
+          <span class="export-item-sub">Original compressed glTF binary</span>
+        </button>
+        <div class="export-sep"></div>
+        <button class="export-item export-item-pack" data-export="zip" role="menuitem">
+          <span class="export-item-title">Jeweler CAD Pack (.zip)</span>
+          <span class="export-item-sub">v35 .OBJ + Shank .OBJ + .STL + .GLB + Studio PNGs + Specs</span>
+        </button>
+      </div>
+    </div>
     <span class="pill-offline">100% Offline</span>
   </div>
 
@@ -463,6 +603,8 @@
       </svg>
     </button>
   </div>
+
+  <div id="export-toast" class="export-toast" role="status" aria-live="polite"></div>
 
   <div id="file-warning">
     <div class="card">
@@ -1030,6 +1172,254 @@
       } else {
         document.exitFullscreen?.();
       }
+    });
+
+    // --- CAD Export Dropdown (.OBJ, Shank .OBJ, Binary .STL, .GLB, Jeweler .ZIP) ---
+    const EXPORT_MM_SCALE = 7.4733; // US Size 3.5 (14.44 mm inner diameter)
+    const EXPORT_ZC = -0.27207;
+    const EXPORT_PART_NAMES = {
+      mesh_4: 'split_shank',
+      mesh_8: 'inner_bridge_pave_gallery',
+      mesh_6: 'gallery_rail_left',
+      mesh_7: 'gallery_rail_right',
+      mesh_9: 'prong_north',
+      mesh_10: 'prong_east',
+      mesh_11: 'prong_south',
+      mesh_12: 'prong_west',
+      Diamond_Cushion: 'center_oval_diamond'
+    };
+
+    const btnExport = document.getElementById('btn-export');
+    const exportMenu = document.getElementById('export-menu');
+    const exportMenuHead = document.getElementById('export-menu-head');
+    const exportToast = document.getElementById('export-toast');
+    let toastTimer = null;
+
+    function showExportToast(msg) {
+      exportToast.textContent = msg;
+      exportToast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => exportToast.classList.remove('show'), 2800);
+    }
+
+    function setExportMenuOpen(open) {
+      exportMenu.classList.toggle('open', open);
+      btnExport.classList.toggle('active', open);
+      btnExport.setAttribute('aria-expanded', String(open));
+      if (open && slots.left.version) {
+        exportMenuHead.textContent = 'Export: ' + slots.left.version.id + ' (Size 3.5 · mm)';
+      }
+    }
+
+    btnExport.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setExportMenuOpen(!exportMenu.classList.contains('open'));
+    });
+    document.addEventListener('click', (e) => {
+      if (!exportMenu.contains(e.target) && e.target !== btnExport) {
+        setExportMenuOpen(false);
+      }
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') setExportMenuOpen(false);
+    });
+
+    function triggerDownloadBlob(blob, filename) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+    }
+
+    function triggerDownloadUrl(href, filename) {
+      const a = document.createElement('a');
+      a.href = href;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+
+    function collectExportMeshes(root, shankOnly) {
+      const meshes = [];
+      const hasMesh0 = !!root.getObjectByName('mesh_0');
+      root.updateWorldMatrix(true, true);
+      const invRoot = new THREE.Matrix4().copy(root.matrixWorld).invert();
+      root.traverse((obj) => {
+        if (!obj.isMesh || !obj.geometry) return;
+        const name = obj.name || 'part';
+        if (shankOnly) {
+          const isShank = hasMesh0
+            ? /^mesh_[0-5]$/.test(name)
+            : (name === 'mesh_4');
+          if (!isShank) return;
+        }
+        const relMat = new THREE.Matrix4().multiplyMatrices(invRoot, obj.matrixWorld);
+        let prettyName = EXPORT_PART_NAMES[name] || name;
+        if (prettyName.startsWith('Diamond_Round')) {
+          prettyName = prettyName.replace('Diamond_Round', 'hidden_pave_diamond');
+        }
+        meshes.push({ mesh: obj, relMat, prettyName });
+      });
+      return meshes;
+    }
+
+    // Map Three.js Y-up glTF vertex -> Rhino/MatrixGold Z-up true millimeters (bore at origin)
+    function toCadMm(v, mat, out) {
+      out.copy(v).applyMatrix4(mat);
+      const gx = out.x;
+      const gy = out.y;
+      const gz = out.z;
+      out.set(gx * EXPORT_MM_SCALE, -gz * EXPORT_MM_SCALE, (gy - EXPORT_ZC) * EXPORT_MM_SCALE);
+      return out;
+    }
+
+    function buildObjBlob(root, shankOnly) {
+      const items = collectExportMeshes(root, shankOnly);
+      const lines = [
+        '# 127120-R Custom Ring CAD Guide',
+        '# Units: millimeters (1:1 US Ring Size 3.5, 14.44 mm inner diameter), Z-up'
+      ];
+      const vTmp = new THREE.Vector3();
+      const vOut = new THREE.Vector3();
+      let vOffset = 1;
+
+      for (const { mesh, relMat, prettyName } of items) {
+        const geom = mesh.geometry;
+        const pos = geom.getAttribute('position');
+        if (!pos) continue;
+        lines.push('o ' + prettyName);
+        lines.push('g ' + prettyName);
+        for (let i = 0; i < pos.count; i++) {
+          vTmp.fromBufferAttribute(pos, i);
+          toCadMm(vTmp, relMat, vOut);
+          lines.push('v ' + vOut.x.toFixed(4) + ' ' + vOut.y.toFixed(4) + ' ' + vOut.z.toFixed(4));
+        }
+        const idx = geom.getIndex();
+        if (idx) {
+          for (let i = 0; i < idx.count; i += 3) {
+            const a = idx.getX(i) + vOffset;
+            const b = idx.getX(i + 1) + vOffset;
+            const c = idx.getX(i + 2) + vOffset;
+            lines.push('f ' + a + ' ' + b + ' ' + c);
+          }
+        } else {
+          for (let i = 0; i < pos.count; i += 3) {
+            const a = i + vOffset;
+            lines.push('f ' + a + ' ' + (a + 1) + ' ' + (a + 2));
+          }
+        }
+        vOffset += pos.count;
+      }
+      return new Blob([lines.join('\n') + '\n'], { type: 'text/plain;charset=utf-8' });
+    }
+
+    function buildBinaryStlBlob(root) {
+      const items = collectExportMeshes(root, false);
+      let triCount = 0;
+      for (const { mesh } of items) {
+        const g = mesh.geometry;
+        const pos = g.getAttribute('position');
+        if (!pos) continue;
+        const idx = g.getIndex();
+        triCount += Math.floor((idx ? idx.count : pos.count) / 3);
+      }
+
+      const buf = new ArrayBuffer(84 + triCount * 50);
+      const dv = new DataView(buf);
+      const header = '127120-R Ring Size 3.5 (1:1 mm, Z-up)';
+      for (let i = 0; i < header.length && i < 80; i++) {
+        dv.setUint8(i, header.charCodeAt(i));
+      }
+      dv.setUint32(80, triCount, true);
+
+      let offset = 84;
+      const vA = new THREE.Vector3();
+      const vB = new THREE.Vector3();
+      const vC = new THREE.Vector3();
+      const aMm = new THREE.Vector3();
+      const bMm = new THREE.Vector3();
+      const cMm = new THREE.Vector3();
+      const cb = new THREE.Vector3();
+      const ab = new THREE.Vector3();
+
+      for (const { mesh, relMat } of items) {
+        const g = mesh.geometry;
+        const pos = g.getAttribute('position');
+        if (!pos) continue;
+        const idx = g.getIndex();
+        const count = idx ? idx.count : pos.count;
+        for (let i = 0; i + 2 < count; i += 3) {
+          const i0 = idx ? idx.getX(i) : i;
+          const i1 = idx ? idx.getX(i + 1) : i + 1;
+          const i2 = idx ? idx.getX(i + 2) : i + 2;
+          vA.fromBufferAttribute(pos, i0);
+          vB.fromBufferAttribute(pos, i1);
+          vC.fromBufferAttribute(pos, i2);
+          toCadMm(vA, relMat, aMm);
+          toCadMm(vB, relMat, bMm);
+          toCadMm(vC, relMat, cMm);
+
+          cb.subVectors(cMm, bMm);
+          ab.subVectors(aMm, bMm);
+          cb.cross(ab).normalize();
+
+          dv.setFloat32(offset, cb.x, true); offset += 4;
+          dv.setFloat32(offset, cb.y, true); offset += 4;
+          dv.setFloat32(offset, cb.z, true); offset += 4;
+          dv.setFloat32(offset, aMm.x, true); offset += 4;
+          dv.setFloat32(offset, aMm.y, true); offset += 4;
+          dv.setFloat32(offset, aMm.z, true); offset += 4;
+          dv.setFloat32(offset, bMm.x, true); offset += 4;
+          dv.setFloat32(offset, bMm.y, true); offset += 4;
+          dv.setFloat32(offset, bMm.z, true); offset += 4;
+          dv.setFloat32(offset, cMm.x, true); offset += 4;
+          dv.setFloat32(offset, cMm.y, true); offset += 4;
+          dv.setFloat32(offset, cMm.z, true); offset += 4;
+          dv.setUint16(offset, 0, true); offset += 2;
+        }
+      }
+      return new Blob([buf], { type: 'application/octet-stream' });
+    }
+
+    exportMenu.querySelectorAll('.export-item').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const fmt = btn.dataset.export;
+        setExportMenuOpen(false);
+        const ver = slots.left.version;
+        const root = slots.left.modelGroup;
+        if (!ver || !root) return;
+
+        if (fmt === 'zip') {
+          showExportToast('Downloading Jeweler CAD Pack (.zip)…');
+          triggerDownloadUrl('./assets/v35-jeweler-pack.zip', '127120-R-v35-jeweler-pack.zip');
+        } else if (fmt === 'glb') {
+          showExportToast('Downloading ' + ver.id + '.glb…');
+          triggerDownloadUrl(ver.file, ver.id + '.glb');
+        } else if (fmt === 'obj') {
+          showExportToast('Exporting ' + ver.id + ' (.OBJ, true mm)…');
+          setTimeout(() => {
+            const blob = buildObjBlob(root, false);
+            triggerDownloadBlob(blob, ver.id + '-size3.5-mm.obj');
+          }, 30);
+        } else if (fmt === 'obj-shank') {
+          showExportToast('Exporting split shank (.OBJ, true mm)…');
+          setTimeout(() => {
+            const blob = buildObjBlob(root, true);
+            triggerDownloadBlob(blob, ver.id + '-shank-only-size3.5-mm.obj');
+          }, 30);
+        } else if (fmt === 'stl') {
+          showExportToast('Exporting ' + ver.id + ' (.STL, true mm)…');
+          setTimeout(() => {
+            const blob = buildBinaryStlBlob(root);
+            triggerDownloadBlob(blob, ver.id + '-size3.5-mm.stl');
+          }, 30);
+        }
+      });
     });
 
     window.addEventListener('resize', () => {
