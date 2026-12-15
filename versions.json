@@ -1,0 +1,229 @@
+{
+  "default": "v32-top-only-squeeze-large",
+  "versions": [
+    {
+      "id": "v1-original",
+      "label": "Original (127120-R)",
+      "file": "./127120-R.glb",
+      "notes": "Unmodified original model from jeweler",
+      "locked": true
+    },
+    {
+      "id": "v2-pinched-knife-edge",
+      "label": "v2 — Pinched Split + Knife-Edge",
+      "file": "./versions/v2-pinched-knife-edge.glb",
+      "notes": "Stronger pinch at split start + single soft knife-edge ridge sweeping inside-to-outside",
+      "locked": false
+    },
+    {
+      "id": "v3-open-pinched-knife-edge",
+      "label": "v3 — Earlier Open Split + Pinch + Knife-Edge",
+      "file": "./versions/v3-open-pinched-knife-edge.glb",
+      "notes": "Earlier & wider split opening for size 3.5 + dramatic concave pinch + single diagonal soft knife-edge ridge",
+      "locked": false
+    },
+    {
+      "id": "v4-open-book-pinch",
+      "label": "v4 — Gradual Pinched Split + Open-Book Triangle",
+      "file": "./versions/v4-open-book-pinch.glb",
+      "notes": "Tight physical pinch opening gradually then ramping out + softer outer ridge + open-book triangular cross-section",
+      "locked": false
+    },
+    {
+      "id": "v5-pinched-valley-book",
+      "label": "v5 — Clay-Pinch Indent + Growing Open-Book Valley",
+      "file": "./versions/v5-pinched-valley-book.glb",
+      "notes": "Deep lower pinch indent + growing V-valley before splitting",
+      "locked": false
+    },
+    {
+      "id": "v6-curved-open-book",
+      "label": "v6 — Curved Split + Wide Rotated Open-Book V",
+      "file": "./versions/v6-curved-open-book.glb",
+      "notes": "Seamless lofted curved concave flare + bold 50-deg open-book V cross-section",
+      "locked": false
+    },
+    {
+      "id": "v7-oblique-curved-book",
+      "label": "v7 — Oblique Open-Book + Circular Curve + Covered Band",
+      "file": "./versions/v7-oblique-curved-book.glb",
+      "notes": "Widened lower band + oblique open-book angle + follows circular ring profile longer before scooping up to stone",
+      "locked": false
+    },
+    {
+      "id": "v8-tapered-covered-book",
+      "label": "v8 — Tapered Accelerating Split + Clean Bridge + Oblique Book",
+      "file": "./versions/v8-tapered-covered-book.glb",
+      "notes": "Zero exposed bridge oval + closer accelerating split curve + sleek top-down arm tapering + v7 circular side profile + oblique open-book facet",
+      "locked": false
+    },
+    {
+      "id": "v9-wide-book-tight-window",
+      "label": "v9 — Wider Open-Book + Tighter Split Triangle",
+      "file": "./versions/v9-wide-book-tight-window.glb",
+      "notes": "Wider overall arms + tighter open triangle",
+      "locked": false
+    },
+    {
+      "id": "v10-slim-extended-inner-book",
+      "label": "v10 — Slim v8 Outer + Extended Inner Triangle Edge",
+      "file": "./versions/v10-slim-extended-inner-book.glb",
+      "notes": "Exact slim v8 outer silhouette and wall height; extends only the inner triangle corner inward & slightly downward to close the lower split gap and tighten the middle triangle",
+      "locked": false
+    },
+    {
+      "id": "v11-v8-touching-split",
+      "label": "v11 — v8 Size & Curve + Clean Touching Split Base",
+      "file": "./versions/v11-v8-touching-split.glb",
+      "notes": "Exact v8 slim size, outer curve, circular side profile, and sleek tapering — with a strictly monotonic open-book V-valley so the two inner beveled edges naturally touch cleanly at the bottom of the split",
+      "locked": false
+    },
+    {
+      "id": "v12-v10-fast-taper",
+      "label": "v12 — Extended Inner Triangle + Fast Taper to v8 Slim Arms",
+      "file": "./versions/v12-v10-fast-taper.glb",
+      "notes": "Slim v8 outer silhouette with extended inner open-book facet closing the lower split tighter, tapering rapidly back to v8's delicate arm width before reaching the stone",
+      "locked": false
+    },
+    {
+      "id": "v13-rounded-tapered-split",
+      "label": "v13 — v11 + Tapered Shank Start & Softer Rounded Edges",
+      "file": "./versions/v13-rounded-tapered-split.glb",
+      "notes": "Based on v11 + ring-top.jpg reference: slimmer tapered lower shank that widens into the split, elongated touching centerline cleft starting earlier down the shoulder, and softer domed/rounded edges throughout",
+      "locked": false
+    },
+    {
+      "id": "v14-sweeping-ridge-dimple",
+      "label": "v14 — v11 + Middle-Start Sweeping Knife-Edge & Inward Dimple",
+      "file": "./versions/v14-sweeping-ridge-dimple.glb",
+      "notes": "Directly from v11: removes blunt U-shape so the split starts right at the middle (<) and becomes a single softly rounded knife-edge sweeping continuously from inside to outside edge at the stone, with a smooth concave dimple before gently curving away",
+      "locked": false
+    },
+    {
+      "id": "v15-shallow-v-smooth-pinch",
+      "label": "v15 — Shallow Closed-V Split Start + Lowered Rounded Pinch",
+      "file": "./versions/v15-shallow-v-smooth-pinch.glb",
+      "notes": "Refines v14: slanted inner faces meet cleanly in a shallower open-book V covering the bridge before separating, and softens/lowers the pinch waist into the ring curve with rounded shoulders and zero raised pucker",
+      "locked": false
+    },
+    {
+      "id": "v16-lower-squeeze-soft-top",
+      "label": "v16 — Lower Gentle Squeeze + Soft Rounded Top Crest",
+      "file": "./versions/v16-lower-squeeze-soft-top.glb",
+      "notes": "Refines v15: shifts the gentle waist squeeze farther down the shoulder (~35.5 deg) with a broader transition and keeps the top ridge softly rounded where the split begins, keeping v15's shallow closed-V start, sweeping inside-to-outside knife-edge, and smooth circular side profile",
+      "locked": false
+    },
+    {
+      "id": "v17-split-taper-soft-lower",
+      "label": "v17 — Visible Split-Start Taper + Soft Lower-Flank Squeeze",
+      "file": "./versions/v17-split-taper-soft-lower.glb",
+      "notes": "Combines v15 & v16: brings the graceful taper-in back up to the split start (~43.5 deg) so the shanks visibly taper before flaring out, tucks slightly more squeeze into the lower outer cross-section flank, and keeps v16's soft rounded top crest, shallow closed-V bridge cover, and smooth circular side profile",
+      "locked": false
+    },
+    {
+      "id": "v18-upper-taper-lower-wall",
+      "label": "v18 — Upper Split-Shank Taper + Lower-Flank Squeeze (Unbroken Knife-Edge)",
+      "file": "./versions/v18-upper-taper-lower-wall.glb",
+      "notes": "Moves the gentle taper further up along the split shanks (~49.5 deg) while lowering the squeeze point onto the lower outer flank (~57% wall height) and decoupling the rounded sweeping knife-edge so it rides full and unbroken on top",
+      "locked": false
+    },
+    {
+      "id": "v19-gentle-taper",
+      "label": "v19 — Subtle Gentle Split-Start Taper + Unbroken Sweeping Knife-Edge",
+      "file": "./versions/v19-gentle-taper.glb",
+      "notes": "Refines v18 with roughly half the squeeze depth (~5% soft taper at ~49.5 deg) so the waist stays full and refined rather than pinched, keeping the unbroken rounded sweeping knife-edge, shallow closed-V bridge cover, and true circular side profile",
+      "locked": false
+    },
+    {
+      "id": "v20-smooth-bulge-free",
+      "label": "v20 — Smooth Bulge-Free Taper + Sweeping Knife-Edge + Shallow Closed-V",
+      "file": "./versions/v20-smooth-bulge-free.glb",
+      "notes": "Refines v19 by spreading the comfort-band-to-shoulder transition over 0..46 deg and smoothing out the lower shoulder line so the shank flows seamlessly with zero bulge in side and hero views",
+      "locked": false
+    },
+    {
+      "id": "v21-full-top-outside-squeeze",
+      "label": "v21 — Full Rounded Top + Clean Outside-In Squeeze + Sweeping Knife-Edge",
+      "file": "./versions/v21-full-top-outside-squeeze.glb",
+      "notes": "Keeps the outer shoulder full and high (~95% height) so the band never smooshes toward the centerline, applies a clean gentle outside-in taper before flaring out, and carves the shallow closed-V & sweeping inside-to-outside knife-edge cleanly from Y=0",
+      "locked": false
+    },
+    {
+      "id": "v22-clean-centerline",
+      "label": "v22 — Spotless Centerline + Clean Outside-In Taper + Sweeping Knife-Edge",
+      "file": "./versions/v22-clean-centerline.glb",
+      "notes": "Eliminates the tiny centerline dimple/lip before the split (shown in ring-top-pinch.jpg) by keeping the band 100% full & flush up to 43 deg before carving the shallow closed-V and sweeping inside-to-outside knife-edge, with a clean outside-in taper",
+      "locked": false
+    },
+    {
+      "id": "v23-pure-smooth-ysplit",
+      "label": "v23 — Pure Smooth Analytic 2-Manifold Y-Split (Zero Step/Lip/Bulge)",
+      "file": "./versions/v23-pure-smooth-ysplit.glb",
+      "notes": "Rebuilt from scratch as a single seamless 2-manifold analytic mesh (zero book_blend, zero overlapping half-meshes): pure monotonic outside-in taper (0.140 -> 0.128 -> flare), spotless centerline before the split, crisp < middle start, shallow closed-V bridge cover, continuous sweeping inside-to-outside knife-edge, and pure circular side profile",
+      "locked": false
+    },
+    {
+      "id": "v24-stronger-smooth-squeeze",
+      "label": "v24 — Pure Smooth Y-Split + Stronger Outside-In Squeeze",
+      "file": "./versions/v24-stronger-smooth-squeeze.glb",
+      "notes": "Directly from v23: deepens the pure monotonic outside-in hourglass taper (0.140 -> 0.120 over 16..46 deg) before smoothly flaring out, keeping the single 2-manifold mesh spotless with zero lip, step, or bulge",
+      "locked": false
+    },
+    {
+      "id": "v25-deep-squeeze-round-ridge",
+      "label": "v25 — Deeper Smooth Squeeze + Softer Rounded Knife-Edge",
+      "file": "./versions/v25-deep-squeeze-round-ridge.glb",
+      "notes": "Refines v24: deepens the pure monotonic outside-in waist (0.140 -> 0.110 over 18..46 deg) and rounds off the sweeping knife-edge crest via a C-infinity rounded-fillet hyperbola + softer 2.35 band edges",
+      "locked": false
+    },
+    {
+      "id": "v26-compact-squeeze",
+      "label": "v26 — Compact Squeeze Near Split + Rounded Knife-Edge",
+      "file": "./versions/v26-compact-squeeze.glb",
+      "notes": "Refines v25: tightens the smooth 0.140 -> 0.110 squeeze window to 30..47 deg so it happens right near the split point with a cleaner recovery, keeping v25's rounded knife-edge and shallow closed-V",
+      "locked": false
+    },
+    {
+      "id": "v27-earlier-larger-split",
+      "label": "v27 — Larger Original-Scale Split + Compact Squeeze + Rounded Knife-Edge",
+      "file": "./versions/v27-earlier-larger-split.glb",
+      "notes": "Shifts the split ~9-10 deg earlier (< start at 33 deg, open window at 44 deg) with a compact 20..37.5 deg squeeze to restore Original's generous split-shank size while keeping the smooth 2-manifold curves, shallow closed-V, and softly rounded sweeping knife-edge",
+      "locked": false
+    },
+    {
+      "id": "v28-compact-tapered-wide-panel",
+      "label": "v28 — Tighter Split-Side Squeeze (Finger-Tapered) + Wider Angled Inner Panel",
+      "file": "./versions/v28-compact-tapered-wide-panel.glb",
+      "notes": "Refines v27: compacts the outside-in squeeze closer to the split (28..41.5 deg), smoothly tapers the squeeze depth toward the finger-contact underside so the inner cross-section stays fuller, and stretches the slanted open-book inside panels inward to tighten the open-air window while keeping Original's split silhouette",
+      "locked": false
+    },
+    {
+      "id": "v29-softer-squeeze-large",
+      "label": "v29 — v28 Large Split + Less Deep Finger-Tapered Squeeze",
+      "file": "./versions/v29-softer-squeeze-large.glb",
+      "notes": "Directly from v28: reduces the compact split-side squeeze depth by ~37% (Y_WAIST 0.110 -> 0.121) for a gentler hourglass waist while keeping v28's Original-scale split, finger-side taper, wider angled inside panels, and softly rounded sweeping knife-edge",
+      "locked": false
+    },
+    {
+      "id": "v30-softer-squeeze-small",
+      "label": "v30 — v26 Small Split + Less Deep Finger-Tapered Squeeze",
+      "file": "./versions/v30-softer-squeeze-small.glb",
+      "notes": "Directly from v26: reduces the compact split-side squeeze depth by ~37% (Y_WAIST 0.110 -> 0.121) and adds the smooth finger-side taper while keeping v26's smaller split size, softly rounded sweeping knife-edge, and shallow closed-V bridge cover",
+      "locked": false
+    },
+    {
+      "id": "v31-top-only-squeeze-small",
+      "label": "v31 — Small Split + Top-Only Outer Squeeze (Full Rounded Bottom)",
+      "file": "./versions/v31-top-only-squeeze-small.glb",
+      "notes": "On the smaller split: uses a C2-smooth dual outer contour across band height so the indentation happens cleanly on the outer/top half (0.140 -> 0.117) and fills/rounds completely back out to 100% full width (0.140, zero dip) toward the bottom/finger side",
+      "locked": false
+    },
+    {
+      "id": "v32-top-only-squeeze-large",
+      "label": "v32 — Large Split + Top-Only Outer Squeeze (Full Rounded Bottom)",
+      "file": "./versions/v32-top-only-squeeze-large.glb",
+      "notes": "Applies v31's exact C2-smooth top-only outer squeeze (0.140 -> 0.117 on outer crest, 100% full 0.140 bottom/finger side with zero dip) to v29/v28's larger Original-scale split with widened angled inside open-book panels",
+      "locked": false
+    }
+  ]
+}
