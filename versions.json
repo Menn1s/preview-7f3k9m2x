@@ -1,5 +1,5 @@
 {
-  "default": "v33-curved-large",
+  "default": "v34-soft-ridge-curved-large",
   "versions": [
     {
       "id": "v1-original",
@@ -230,6 +230,13 @@
       "label": "v33 — v32 Large Split + Accentuated Accelerating Sweep Curve",
       "file": "./versions/v33-curved-large.glb",
       "notes": "Directly from v32: keeps the exact same split start/end positions, top-only outer squeeze (full rounded bottom), widened inside panels, and rounded knife-edge, while accentuating the concave log-like flare curve (u_out^2.85, u_in^2.95) so the split arms stay closer together longer before sweeping gracefully out to the stone",
+      "locked": false
+    },
+    {
+      "id": "v34-soft-ridge-curved-large",
+      "label": "v34 — v33 Curved Large Split + Softer Rounded Knife-Edge & Start",
+      "file": "./versions/v34-soft-ridge-curved-large.glb",
+      "notes": "Directly from v33: rounds off the sweeping knife-edge crest throughout (c_fillet 0.055 -> 0.22) and especially at the split start (0.45 fillet + softer u_v^1.85 ease-in + rounder 2.18 band crown) so the split starts smoothly without a sharp needle-like edge",
       "locked": false
     }
   ]
