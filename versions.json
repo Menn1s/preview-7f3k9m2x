@@ -1,5 +1,5 @@
 {
-  "default": "v34-soft-ridge-curved-large",
+  "default": "v35-clean-bridge",
   "versions": [
     {
       "id": "v1-original",
@@ -237,6 +237,13 @@
       "label": "v34 — v33 Curved Large Split + Softer Rounded Knife-Edge & Start",
       "file": "./versions/v34-soft-ridge-curved-large.glb",
       "notes": "Directly from v33: rounds off the sweeping knife-edge crest throughout (c_fillet 0.055 -> 0.22) and especially at the split start (0.45 fillet + softer u_v^1.85 ease-in + rounder 2.18 band crown) so the split starts smoothly without a sharp needle-like edge",
+      "locked": false
+    },
+    {
+      "id": "v35-clean-bridge",
+      "label": "v35 — v34 + Shaved Clean Bridge Corners (Zero Poke-Through)",
+      "file": "./versions/v35-clean-bridge.glb",
+      "notes": "Identical outer design to v34, with the protruding top outer corners of the inner bridge (mesh_8 around 36..56 deg) shaved cleanly inside the split shank walls while keeping the visible center bridge and hidden pave gallery 100% intact",
       "locked": false
     }
   ]
