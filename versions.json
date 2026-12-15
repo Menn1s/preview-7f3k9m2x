@@ -1,5 +1,5 @@
 {
-  "default": "v32-top-only-squeeze-large",
+  "default": "v33-curved-large",
   "versions": [
     {
       "id": "v1-original",
@@ -223,6 +223,13 @@
       "label": "v32 — Large Split + Top-Only Outer Squeeze (Full Rounded Bottom)",
       "file": "./versions/v32-top-only-squeeze-large.glb",
       "notes": "Applies v31's exact C2-smooth top-only outer squeeze (0.140 -> 0.117 on outer crest, 100% full 0.140 bottom/finger side with zero dip) to v29/v28's larger Original-scale split with widened angled inside open-book panels",
+      "locked": false
+    },
+    {
+      "id": "v33-curved-large",
+      "label": "v33 — v32 Large Split + Accentuated Accelerating Sweep Curve",
+      "file": "./versions/v33-curved-large.glb",
+      "notes": "Directly from v32: keeps the exact same split start/end positions, top-only outer squeeze (full rounded bottom), widened inside panels, and rounded knife-edge, while accentuating the concave log-like flare curve (u_out^2.85, u_in^2.95) so the split arms stay closer together longer before sweeping gracefully out to the stone",
       "locked": false
     }
   ]
